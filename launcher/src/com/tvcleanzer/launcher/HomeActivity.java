@@ -1044,7 +1044,8 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
         gridOrder = rest;
         gridCols = perRow;
         if (!rest.isEmpty()) {
-            // no «Приложения» heading here: the tiles speak for themselves
+            TextView appsTitle = sectionTitle(T.t("Приложения"), Ui.dp(this, 20));
+            page.addView(appsTitle);
             LinearLayout row = null;
             View firstRow = null;
             for (int i = 0; i < rest.size(); i++) {
@@ -1065,13 +1066,25 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
             }
             // «Витрина» with only the favourites on the first screen; ▼ brings the rest (a
             // Grundig owner: the other apps crowded the showcase)
-            if (prefs.appsBelow() && favShelf != null) pushBelow(favShelf, favShelf, firstRow, prefs.favBottom());
+            if (prefs.appsBelow() && favShelf != null) pushBelow(favShelf, favShelf, appsTitle, prefs.favBottom());
         } else if (prefs.appsBelow() && prefs.favBottom() && favShelf != null) {
             // 1.81: every other app hidden — no apps to push, the favourites still go low
             pushBelow(favShelf, favShelf, null, true);
         }
-        if (inputsPos == Prefs.INPUTS_BOTTOM) addInputs(page);
-        root.addView(scroll, new FrameLayout.LayoutParams(
+        View content = scroll;
+        if (inputsPos == Prefs.INPUTS_BOTTOM && !inputs.isEmpty()) {
+            LinearLayout layout = new LinearLayout(this);
+            layout.setOrientation(LinearLayout.VERTICAL);
+            layout.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+            LinearLayout footer = new LinearLayout(this);
+            footer.setOrientation(LinearLayout.VERTICAL);
+            footer.setPadding(padH, 0, padH, padV / 2);
+            footer.setBackgroundColor(0xED141414);
+            addInputs(footer, Ui.dp(this, 6));
+            layout.addView(footer, new LinearLayout.LayoutParams(-1, -2));
+            content = layout;
+        }
+        root.addView(content, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         AppTile target = null;
@@ -3129,9 +3142,13 @@ public class HomeActivity extends Activity implements SharedPreferences.OnShared
     }
 
     private void addInputs(LinearLayout page) {
+        addInputs(page, Ui.dp(this, 26));
+    }
+
+    private void addInputs(LinearLayout page, int headingMargin) {
         if (inputs.isEmpty()) return;
         {
-            page.addView(sectionTitle(T.t("Источники"), Ui.dp(this, 26)));
+            page.addView(sectionTitle(T.t("Источники"), headingMargin));
             HorizontalScrollView ins = new HorizontalScrollView(this);
             ins.setHorizontalScrollBarEnabled(false);
             ins.setClipChildren(false);

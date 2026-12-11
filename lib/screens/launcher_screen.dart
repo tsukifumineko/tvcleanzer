@@ -21,7 +21,6 @@ import '../state/current_tv.dart';
 import '../state/launcher_look_state.dart';
 import '../theme/app_theme.dart';
 import 'launcher_edit_screen.dart';
-import '../widgets/support_card.dart';
 
 import '../l10n/l10n.dart';
 import '../widgets/tv_switcher.dart';
@@ -405,7 +404,6 @@ class _LauncherScreenState extends ConsumerState<LauncherScreen> {
           ..._lookGroups(look),
           if (_installed == true) _tvGroup(),
           const Gap(10),
-          const SupportCard(compact: true),
         ],
       ),
     );

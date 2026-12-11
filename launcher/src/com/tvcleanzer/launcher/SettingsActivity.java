@@ -590,7 +590,7 @@ public class SettingsActivity extends Activity {
         addRow(skin, T.t("Главный экран"), isDefaultHome() ? T.t("Этот лаунчер") : T.t("Выбрать этот лаунчер"),
                 () -> openSettings(Settings.ACTION_HOME_SETTINGS));
         addRow(skin, T.t("Настройки телевизора"), T.t("Открыть"), () -> openSettings(Settings.ACTION_SETTINGS));
-        addRow(skin, T.t("О лаунчере"), "TVCleanzer Launcher " + version() + " · " + AUTHOR_LINK, this::showAuthor);
+        addHeader(skin, "TVCleanzer Launcher " + version());
     }
 
     private static String offLabel(int m) {
@@ -616,69 +616,6 @@ public class SettingsActivity extends Activity {
         } catch (Throwable t) {
             return false;
         }
-    }
-
-    // ── Author: quietly, at the bottom of Settings ───────────────────────────
-
-    static final String AUTHOR = T.t("Андрей Жердев");
-    static final String AUTHOR_LINK = "t.me/zherdyevofficial";
-
-    /** A small QR (opens the author's Telegram on a phone) and one muted line. */
-    private View authorBlock() {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.HORIZONTAL);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setAlpha(0.55f);
-        android.widget.ImageView qr = qrView(Ui.dp(this, 64));
-        if (qr != null) box.addView(qr);
-        TextView t = Ui.text(this, 13, 0xCCFFFFFF, "sans-serif");
-        t.setSingleLine(false);
-        t.setText(T.f("Автор — {0}", AUTHOR) + "\n" + AUTHOR_LINK);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.leftMargin = Ui.dp(this, 12);
-        box.addView(t, tl);
-        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bl.topMargin = Ui.dp(this, 40);
-        box.setLayoutParams(bl);
-        return box;
-    }
-
-    private android.widget.ImageView qrView(int size) {
-        int id = getResources().getIdentifier("author_qr", "drawable", getPackageName());
-        if (id == 0) return null;
-        android.widget.ImageView qr = new android.widget.ImageView(this);
-        qr.setImageResource(id);
-        qr.setBackground(Ui.round(0xFFFFFFFF, Ui.dp(this, 6)));
-        int p = Ui.dp(this, 3);
-        qr.setPadding(p, p, p, p);
-        qr.setLayoutParams(new LinearLayout.LayoutParams(size, size));
-        return qr;
-    }
-
-    /** "О лаунчере": a bigger QR, easy to scan from the sofa. */
-    private void showAuthor() {
-        LinearLayout v = new LinearLayout(this);
-        v.setOrientation(LinearLayout.VERTICAL);
-        v.setGravity(Gravity.CENTER_HORIZONTAL);
-        int p = Ui.dp(this, 24);
-        v.setPadding(p, p, p, p);
-        android.widget.ImageView qr = qrView(Ui.dp(this, 180));
-        if (qr != null) v.addView(qr);
-        TextView t = Ui.text(this, 16, 0xFFFFFFFF, "sans-serif");
-        t.setSingleLine(false);
-        t.setGravity(Gravity.CENTER_HORIZONTAL);
-        t.setText("TVCleanzer Launcher " + version() + "\n" + T.f("Автор — {0}", AUTHOR) + " · " + AUTHOR_LINK
-                + "\n" + T.t("Наведите камеру телефона на код: откроется Telegram-канал."));
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.topMargin = Ui.dp(this, 14);
-        v.addView(t, tl);
-        new android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
-                .setView(v)
-                .setPositiveButton(T.t("Закрыть"), null)
-                .show();
     }
 
     // ── Kids mode ─────────────────────────────────────────────────────────
