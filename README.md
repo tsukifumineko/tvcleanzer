@@ -1,15 +1,23 @@
 # TVCleanzer для Windows и Android TV
 
-Форк [TVCleanzer](https://github.com/Meteoric-Potential-Unipessoal-Lda/tvcleanzer). Приложение для Windows управляет телевизором через ADB, а отдельный APK заменяет домашний экран Android TV.
+Это личная сборка [TVCleanzer](https://github.com/Meteoric-Potential-Unipessoal-Lda/tvcleanzer). Автор форка собирает её для собственного телевизора и выбирает функции, внешний вид и поведение лаунчера по своему вкусу. В комплект входят приложение для Windows и отдельный домашний экран для Android TV.
 
 | Компонент | Версия | Файл |
 | --- | --- | --- |
-| Приложение для Windows x64 | `1.3.220` (сборка `242`) | `TVCleanzer-1.3.220-windows-x64.zip` |
-| Лаунчер для Android TV | `1.97-win` (`versionCode 197`) | `TVCleanzer-Launcher.apk` |
+| Приложение для Windows x64 | `1.3.223` (сборка `245`) | `TVCleanzer-1.3.223-windows-x64.zip` |
+| Лаунчер для Android TV | `2.00-win` (`versionCode 200`) | `TVCleanzer-Launcher.apk` |
+
+## Что можно делать с компьютера
+
+- Подключиться к телевизору по сети через ADB и использовать ПК как пульт.
+- Посмотреть список приложений, запустить приложение на ТВ, установить APK с ПК или удалить выбранное приложение.
+- Отправить файл на телевизор, например плейлист IPTV, фото или видео. Файлы сохраняются в папке **Загрузки → TVCleanzer**.
+- Проверить установленные пакеты на вкладке **Очистка**, выбрать действия и посмотреть историю.
+- Установить или обновить «Витрину», выбрать избранные приложения, задать обои и настроить оформление с ПК.
 
 ## Скачать и установить
 
-Файлы для скачивания находятся в [Releases](https://github.com/tsukifumineko/tvcleanzer/releases). Сборки из ветки `main` доступны в [GitHub Actions](https://github.com/tsukifumineko/tvcleanzer/actions/workflows/windows.yml). Откройте успешный запуск и скачайте артефакт **TVCleanzer-Windows-x64**. Для скачивания артефакта войдите в GitHub.
+Файлы для скачивания находятся в [релизе v1.3.223](https://github.com/tsukifumineko/tvcleanzer/releases/tag/v1.3.223). Сборки из ветки `main` доступны в [GitHub Actions](https://github.com/tsukifumineko/tvcleanzer/actions/workflows/windows.yml). Откройте успешный запуск и скачайте артефакт **TVCleanzer-Windows-x64**. Для скачивания артефакта войдите в GitHub.
 
 - **Windows x64.** Распакуйте весь архив и запустите `TVCleanzer.exe` из папки `TVCleanzer`. Оставьте DLL и папку `data` рядом с EXE.
 - **Android TV.** Установите `TVCleanzer-Launcher.apk` на ТВ с Android 5.0 (API 21) или новее. Нажмите «Домой» и, если система предложит выбор, назначьте **TVCleanzer Launcher** домашним экраном.
@@ -19,11 +27,13 @@ Android проверяет подпись при обновлении пакет
 
 ## Оформление лаунчера
 
-Доступны 16 цветовых тем, три варианта верхней панели и акцентное оформление плиток и источников HDMI. Экран запуска показывает прогресс по мере готовности лаунчера. Можно выбрать круг, сегментированное кольцо или полосу, настроить фон, цвет и размер, сократить анимацию либо отключить заставку.
+«Витрина» объединяет избранное, приложения и HDMI на одном домашнем экране. Фон меняется при выборе приложения. Светлое и тёмное стекло оформляет отдельные плитки и элементы управления. Избранные приложения показаны прямо на фоне, с подписью под каждой карточкой. Прозрачность регулируется от 0% до 80% с шагом 20%. На ТВ настройка находится в разделе **Внешний вид**, в Windows — **Лаунчер → Фон и анимация**.
 
-На ТВ эти параметры находятся в **Настройки → Внешний вид → Экран загрузки**, на ПК — на вкладке **Лаунчер**. См. [предпросмотр заставки](preview/splash-preview.html) и [описание изменений форка](FORK_CHANGES.md).
+Витрина плавно появляется при запуске. При переходе между рядами с пульта экран прокручивается к выбранной карточке.
 
 ## Сборка из исходников
+
+Исходники этой версии находятся в [ветке `release/v1.3.223`](https://github.com/tsukifumineko/tvcleanzer/tree/release/v1.3.223). Выполняйте команды из корня этой ветки.
 
 Для Windows-сборки нужны Flutter stable, Visual Studio 2022 с компонентом «Разработка классических приложений на C++», JDK 17+ и Android SDK. Параметр `-Bootstrap` устанавливает компоненты Android SDK, если их ещё нет.
 
@@ -37,4 +47,4 @@ powershell -ExecutionPolicy Bypass -File .\build-windows.ps1 -Bootstrap
 powershell -ExecutionPolicy Bypass -File .\tools\build_launcher.ps1 -Bootstrap
 ```
 
-[Windows build (fork)](https://github.com/tsukifumineko/tvcleanzer/actions/workflows/windows.yml) собирает оба файла при пуше в `main` или при ручном запуске. Пуш тега `v*` также публикует ZIP и APK в GitHub Releases.
+[Windows build (fork)](https://github.com/tsukifumineko/tvcleanzer/actions/workflows/windows.yml) собирает оба файла при пуше в `main` или при ручном запуске. Пуш ветки `release/v<версия>` или одноимённого тега `v<версия>` также публикует ZIP и APK в GitHub Releases.
